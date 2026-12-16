@@ -1,0 +1,202 @@
+/* ------------------------------------------------------------------ */
+/* Landing page — Hero section                                         */
+/* Loaded after style.css, so these rules override the old hero ones.  */
+/* ------------------------------------------------------------------ */
+
+.hero {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 5rem 2rem 5rem;
+    background: #ffffff;
+    text-align: center;
+}
+
+.hero-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Badge */
+.hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #e9f5ee;
+    border: 1px solid #bfe0cc;
+    color: #2f6f4f;
+    font-size: 1.05rem;
+    font-weight: 500;
+    padding: 0.55rem 1.5rem;
+    border-radius: 999px;
+    margin-bottom: 2.25rem;
+}
+
+.hero-pill-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #3f9a6d;
+}
+
+/* Headline */
+.hero-heading {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2.5rem, 6.5vw, 4.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+}
+
+.hero-heading-accent {
+    display: block;
+    color: #4a9a73;
+}
+
+/* Subtitle */
+.hero-lead {
+    font-size: clamp(1.05rem, 2vw, 1.4rem);
+    line-height: 1.6;
+    color: #666666;
+    max-width: 720px;
+    margin: 0 auto 2.75rem;
+}
+
+/* Buttons */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 4.5rem;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: var(--ink);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 1.3rem;
+    font-weight: 500;
+    padding: 1rem 2.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.hero-btn:hover { background: var(--accent); }
+
+/* Dashboard preview */
+.hero-dashboard {
+    background: #f6f5f2;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.6rem 1.75rem 1.75rem;
+    text-align: left;
+}
+
+.hero-dots {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+}
+
+.hero-dots span {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.hero-dots span:nth-child(1) { background: #e8999a; }
+.hero-dots span:nth-child(2) { background: #f1c878; }
+.hero-dots span:nth-child(3) { background: #aadfc8; }
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+    margin-bottom: 1.1rem;
+}
+
+.hero-stat,
+.hero-bars {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.hero-stat {
+    padding: 1.4rem 1.6rem 1.3rem;
+}
+
+.hero-stat-label {
+    font-size: 1.05rem;
+    color: #8c8c8c;
+    margin-bottom: 0.4rem;
+}
+
+.hero-stat-value {
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+}
+
+.hero-stat-note {
+    font-size: 1.05rem;
+    color: #a0a0a0;
+}
+
+.hero-stat-note.is-up   { color: #d9473c; }
+.hero-stat-note.is-good { color: #3f9a6d; }
+
+.hero-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: 1.5rem 1.6rem;
+}
+
+.hero-bar-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.hero-bar-label {
+    font-size: 1.15rem;
+    color: #555555;
+    text-align: center;
+}
+
+.hero-bar-track {
+    height: 12px;
+    background: #efede7;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.hero-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.hero-bar-food   { background: #e6a23f; }
+.hero-bar-travel { background: #4a86d8; }
+.hero-bar-bills  { background: #7c70d3; }
+
+/* Responsive */
+@media (max-width: 760px) {
+    .hero { padding: 3.5rem 1.25rem; }
+    .hero-pill { font-size: 0.9rem; padding: 0.45rem 1.1rem; }
+    .hero-btn { font-size: 1.05rem; padding: 0.85rem 1.75rem; }
+    .hero-buttons { margin-bottom: 3rem; }
+    .hero-dashboard { padding: 1.25rem; }
+    .hero-stats { grid-template-columns: 1fr; }
+    .hero-bar-row { grid-template-columns: 64px 1fr; }
+    .hero-bar-label { font-size: 1rem; }
+}
