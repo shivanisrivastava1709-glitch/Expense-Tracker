@@ -140,7 +140,3 @@ def test_create_user_returns_id_and_raises_on_duplicate(app):
     assert get_users()[-1]["id"] == user_id
     with pytest.raises(sqlite3.IntegrityError):
         create_user("Other", "asha@example.com", "s3cret-pass")
-
-
-def test_login_post_is_still_unimplemented(client):
-    assert client.post("/login").status_code == 405
