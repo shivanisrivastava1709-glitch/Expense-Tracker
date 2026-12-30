@@ -52,7 +52,7 @@ def test_get_shows_empty_form(client):
 def test_demo_user_can_sign_in(client, email):
     response = sign_in(client, email=email)
     assert response.status_code == 302
-    assert response.location == "/"
+    assert response.location == "/profile"
     data = session_data(client)
     assert set(data) == {"user_id", "user_name"}
     assert data["user_name"] == "Demo User"
@@ -190,7 +190,6 @@ def test_auth_pages_redirect_when_signed_in(client, path, method):
 @pytest.mark.parametrize(
     "path, text",
     [
-        ("/profile", "Profile page — coming in Step 4"),
         ("/expenses/add", "Add expense — coming in Step 7"),
         ("/expenses/1/edit", "Edit expense — coming in Step 8"),
         ("/expenses/1/delete", "Delete expense — coming in Step 9"),

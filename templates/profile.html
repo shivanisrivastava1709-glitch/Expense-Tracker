@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Your profile — Spendly{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="profile">
+
+    <header class="profile-header">
+        <div class="profile-avatar" aria-hidden="true">{{ user.name[:1] | upper }}</div>
+        <div class="profile-identity">
+            <h1 class="profile-name">{{ user.name }}</h1>
+            <p class="profile-email">{{ user.email }}</p>
+            {% if user.created_at %}
+            <p class="profile-joined">Member since {{ user.created_at | display_date(month_only=True) }}</p>
+            {% endif %}
+        </div>
+    </header>
+
+    <section class="profile-stats" aria-label="All-time summary">
+        <div class="profile-card">
+            <p class="profile-stat-label">Total spent, all time</p>
+            <p class="profile-stat-value">{{ total_spent | rupees }}</p>
+        </div>
+        <div class="profile-card">
+            <p class="profile-stat-label">Expenses, all time</p>
+            <p class="profile-stat-value">{{ expense_count }}</p>
+        </div>
+        <div class="profile-card">
+            <p class="profile-stat-label">Top category</p>
+            <p class="profile-stat-value">{{ top_category or "—" }}</p>
+        </div>
+    </section>
+
+    {% if is_sample %}
+    <p class="profile-sample-note">No expenses yet. The sections below show sample data.</p>
+    {% endif %}
+
+    {% set category_total = categories | sum(attribute="total") %}
+    <section class="profile-card">
+        <h2 class="profile-heading">Spending by category{% if is_sample %} <span class="profile-sample-tag">Sample</span>{% else %}, all time{% endif %}</h2>
+        <ul class="profile-categories">
+            {% for row in categories %}
+            <li class="profile-category">
+                <span class="profile-category-name">{{ row.category }}</span>
+                <progress class="profile-bar" value="{{ row.total }}" max="{{ category_total or 1 }}"
+                          aria-label="{{ row.category }} share of total spending"></progress>
+                <span class="profile-amount">{{ row.total | rupees }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="profile-card">
+        <h2 class="profile-heading">Recent expenses{% if is_sample %} <span class="profile-sample-tag">Sample</span>{% endif %}</h2>
+        <table class="profile-table">
+            <thead>
+                <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Category</th>
+                    <th scope="col" class="profile-amount">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for expense in recent_expenses %}
+                <tr>
+                    <td class="profile-date">{{ expense.date | display_date }}</td>
+                    <td class="profile-description">{{ expense.description or "—" }}</td>
+                    <td class="profile-expense-category">{{ expense.category }}</td>
+                    <td class="profile-amount">{{ expense.amount | rupees }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+{% endblock %}

@@ -92,6 +92,50 @@ def authenticate_user(email, password):
     return user
 
 
+def get_user_by_id(user_id):
+    """Return the user's id, name, email and created_at, or None."""
+    conn = get_db()
+    try:
+        return conn.execute(
+            "SELECT id, name, email, created_at FROM users WHERE id = ?",
+            (user_id,),
+        ).fetchone()
+    finally:
+        conn.close()
+
+
+def get_category_totals(user_id):
+    """Return total and expense_count per category, highest total first.
+
+    Totals are rounded before sorting so float noise cannot affect ties.
+    """
+    conn = get_db()
+    try:
+        return conn.execute(
+            "SELECT category, ROUND(SUM(amount), 2) AS total, "
+            "COUNT(*) AS expense_count "
+            "FROM expenses WHERE user_id = ? "
+            "GROUP BY category ORDER BY total DESC, category",
+            (user_id,),
+        ).fetchall()
+    finally:
+        conn.close()
+
+
+def get_recent_expenses(user_id, limit=5):
+    """Return the user's latest expenses by date, newest first."""
+    conn = get_db()
+    try:
+        return conn.execute(
+            "SELECT id, amount, category, date, description "
+            "FROM expenses WHERE user_id = ? "
+            "ORDER BY date DESC, id DESC LIMIT ?",
+            (user_id, limit),
+        ).fetchall()
+    finally:
+        conn.close()
+
+
 def seed_db():
     """Insert a demo user and sample expenses, only if no users exist."""
     conn = get_db()

@@ -1,0 +1,259 @@
+/* ------------------------------------------------------------------ */
+/* Profile page                                                        */
+/* ------------------------------------------------------------------ */
+
+.profile {
+    display: grid;
+    /* minmax(0, …) lets long content wrap instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.profile-card {
+    min-width: 0;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+}
+
+.profile-heading {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    margin-bottom: 1.25rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Account header                                                      */
+/* ------------------------------------------------------------------ */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.profile-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.profile-identity {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-name {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.profile-email { color: var(--ink-soft); }
+
+.profile-joined {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Summary cards                                                       */
+/* ------------------------------------------------------------------ */
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.profile-stat-label {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+}
+
+.profile-stat-value {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------ */
+/* Category breakdown                                                  */
+/* ------------------------------------------------------------------ */
+
+.profile-categories {
+    display: grid;
+    gap: 0.9rem;
+    list-style: none;
+}
+
+.profile-category {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr) 6.5rem;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+}
+
+.profile-category-name { overflow-wrap: anywhere; }
+
+.profile-bar {
+    appearance: none;
+    width: 100%;
+    height: 0.5rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--border-soft);
+    overflow: hidden;
+}
+
+/* Keep vendor selectors in separate rules: a browser drops a whole rule
+   if it does not recognise one of the grouped selectors. */
+.profile-bar::-webkit-progress-bar { background: var(--border-soft); }
+.profile-bar::-webkit-progress-value { background: var(--accent); }
+.profile-bar::-moz-progress-bar { background: var(--accent); }
+
+/* ------------------------------------------------------------------ */
+/* Recent expenses                                                     */
+/* ------------------------------------------------------------------ */
+
+.profile-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.profile-table th,
+.profile-table td {
+    padding: 0.7rem 1rem 0.7rem 0;
+    border-bottom: 1px solid var(--border-soft);
+    text-align: left;
+    vertical-align: top;
+}
+
+.profile-table th {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+}
+
+.profile-table tbody tr:last-child td { border-bottom: none; }
+
+.profile-date { white-space: nowrap; }
+
+.profile-description { overflow-wrap: anywhere; }
+
+.profile-amount {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.profile-table .profile-amount {
+    padding-right: 0;
+    text-align: right;
+}
+
+/* ------------------------------------------------------------------ */
+/* Sample data                                                         */
+/* ------------------------------------------------------------------ */
+
+.profile-sample-note {
+    background: var(--accent-2-light);
+    border: 1px solid var(--accent-2);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+}
+
+.profile-sample-tag {
+    display: inline-block;
+    background: var(--accent-2-light);
+    border-radius: var(--radius-sm);
+    padding: 0.1rem 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    vertical-align: middle;
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                          */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 600px) {
+    .profile { padding: 2rem 1rem; }
+    .profile-card { padding: 1rem; }
+    .profile-stats { grid-template-columns: minmax(0, 1fr); }
+
+    /* Name and amount share a line, with a full-width bar below, so every
+       track is the same length whatever the amount. */
+    .profile-category {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.35rem 1rem;
+    }
+
+    .profile-bar {
+        grid-row: 2;
+        grid-column: 1 / -1;
+    }
+
+    /* Each expense becomes two lines: description and amount, then date
+       and category. The column headings stay available to screen readers. */
+    .profile-table,
+    .profile-table tbody { display: block; }
+
+    .profile-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .profile-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.15rem 1rem;
+        padding: 0.7rem 0;
+        border-bottom: 1px solid var(--border-soft);
+    }
+
+    .profile-table tbody tr:last-child { border-bottom: none; }
+
+    .profile-table td {
+        padding: 0;
+        border-bottom: none;
+    }
+
+    .profile-table .profile-description { grid-area: 1 / 1; }
+    .profile-table .profile-amount { grid-area: 1 / 2; }
+
+    .profile-table .profile-date,
+    .profile-table .profile-expense-category {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+    }
+
+    .profile-table .profile-date { grid-area: 2 / 1; }
+
+    .profile-table .profile-expense-category {
+        grid-area: 2 / 2;
+        text-align: right;
+    }
+}
